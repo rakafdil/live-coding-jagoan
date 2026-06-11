@@ -36,3 +36,32 @@ export const usePencarianAll = () => {
     // enabled: keyword.trim().length > 0,
   });
 };
+
+export const useAvailable = (domain: string) => {
+  return useQuery({
+    queryKey: ["available", domain],
+
+    queryFn: async () => {
+      const response = await api.get("/domain/whois", {
+        params: {
+          domain: domain,
+        },
+      });
+
+      const data = response.data?.data ?? response.data;
+
+      return Array.isArray(data) ? data : [];
+    },
+
+    enabled: domain.trim().length > 0,
+  });
+};
+
+export async function fetchAvailability(domain:string){
+   const response = await api.get("/domain/whois", {
+      params: {
+        domain: `jagoanhosting.${domain}`,
+      },
+    });
+    return response.data.data;
+}

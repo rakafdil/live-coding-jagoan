@@ -10,4 +10,6 @@ Route::prefix('v1')->group(function () {
     });
     Route::get('/domain/config', [ExtensionController::class, 'index']);
     Route::get('/domain/config/search', [ExtensionController::class, 'search']);
+
+    Route::get('/domain/whois', [ExtensionController::class, 'whois']);
 });
